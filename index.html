@@ -13,106 +13,126 @@
 <meta property="og:image" content="https://xentixar.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xentixar">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffd21f">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="intro">
-    <h1>Pawan Bhatta</h1>
-    <p>I’m a software developer in Pokhara, Nepal. I mostly write PHP and Go, and C when I want to know how something works underneath.</p>
-    <p>My main project is <a href="https://sockeon.github.io/">Sockeon</a>, a WebSocket server for PHP. I also make Laravel packages and an API client called <a href="https://xentixar.github.io/outpost-releases/">Outpost</a>. Online I go by xentixar.</p>
-    <ul class="links">
-      <li><a href="https://github.com/xentixar">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/xentixar/">LinkedIn</a></li>
-      <li><a href="https://twitter.com/xentixar">Twitter</a></li>
-      <li><a href="mailto:xentixar@gmail.com">xentixar@gmail.com</a></li>
-    </ul>
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="home" href="/">xentixar</a>
+    <a href="#work">Work</a>
+    <a href="https://github.com/xentixar">GitHub</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hero-in">
+    <div>
+      <h1>Pawan Bhatta</h1>
+      <p>Software developer in Pokhara, Nepal. I build real-time servers, Laravel packages and tools for other developers.</p>
+    </div>
+    <svg class="mark" viewBox="18 0 362 452" aria-hidden="true"><g class="pc pc0"><path class="s1" d="M248 148L166 105L166 179L248 222z"/><path class="top" d="M166 27L248 69L248 148L166 105z"/></g><g class="pc pc1"><path class="s1" d="M190 235L28 150L28 224L190 309z"/><path class="s2" d="M370 185L261 244L261 318L370 259z"/><path class="s2" d="M248 206L190 235L190 309L248 280z"/><path class="s2" d="M366 300L309 333L309 407L366 374z"/><path class="s1" d="M309 333L248 301L248 375L309 407z"/><path class="top" d="M28 150L82 119L239 198L370 132L370 185L261 244L366 300L309 333L248 301L248 206L190 235z"/></g><g class="pc pc2"><path class="s1" d="M187 369L117 332L117 406L187 443z"/><path class="top" d="M117 238L187 274L187 369L117 332z"/></g></svg>
   </div>
-  <svg class="mark" viewBox="22 21 354 354" aria-hidden="true"><path d="M166 27l82 42v79l-82-43zM28 150l54-31 157 79 131-66v53l-109 59 105 56-57 33-61-32v-95l-58 29zM117 238l70 36v95l-70-37z"/></svg>
 </header>
 
-<main>
-  <section>
-    <h2>Projects</h2>
-
-    <article>
-      <h3><a href="https://sockeon.github.io/">Sockeon</a></h3>
+<main id="work">
+  <section class="sockeon">
+    <div class="wrap two">
       <div>
-        <p>A WebSocket and HTTP server library for PHP that works with any framework. You route events with attributes and group clients into namespaces and rooms. Version 3 added Swoole support and message delivery between servers over Redis.</p>
-        <p class="meta">PHP. 4,200 installs. <a href="https://github.com/sockeon/sockeon">Source</a></p>
+        <h2>Sockeon</h2>
+        <p class="lead">A WebSocket and HTTP server library for PHP that works with any framework. Version 3 added Swoole support and message delivery between servers over Redis.</p>
+        <pre tabindex="0"><code><i>#[SocketOn('chat.message')]</i>
+public function message(string $id, array $data): void
+{
+    $this-&gt;broadcastToRoom(
+        'chat.message', $data, '/', $data['room']
+    );
+}</code></pre>
+        <p class="facts"><a href="https://sockeon.github.io/">Read the docs</a> <a href="https://github.com/sockeon/sockeon">Source</a> <span>4,200 installs</span></p>
       </div>
-    </article>
-
-    <article>
-      <h3><a href="https://xentixar.github.io/outpost-releases/">Outpost</a></h3>
-      <div>
-        <p>A desktop API client that keeps working offline and syncs with your team when you reconnect. If two people change the same request, it asks which version to keep. AI agents can use it over MCP, at an access level you choose.</p>
-        <p class="meta">Windows, macOS and Linux. <a href="https://xentixar.github.io/outpost-releases/download/">Download</a></p>
+      <div class="demo">
+        <svg id="rooms" viewBox="0 0 440 420" role="group" aria-label="Six clients in two rooms, connected to one server"><path class="wire" d="M70 80L220 210"/><path class="wire" d="M220 56L220 210"/><path class="wire" d="M370 80L220 210"/><path class="wire" d="M70 340L220 210"/><path class="wire" d="M220 364L220 210"/><path class="wire" d="M370 340L220 210"/><text class="room" x="8" y="22">general</text><text class="room" x="8" y="412">support</text><rect class="server" x="150" y="184" width="140" height="52"/><text class="server-t" x="220" y="217">Sockeon</text><g class="client general" data-room="general" data-x="70" data-y="80" tabindex="0" role="button" aria-label="Send from client 1 in room general"><circle cx="70" cy="80" r="30"/><text x="70" y="87">1</text></g><g class="client general" data-room="general" data-x="220" data-y="56" tabindex="0" role="button" aria-label="Send from client 2 in room general"><circle cx="220" cy="56" r="30"/><text x="220" y="63">2</text></g><g class="client general" data-room="general" data-x="370" data-y="80" tabindex="0" role="button" aria-label="Send from client 3 in room general"><circle cx="370" cy="80" r="30"/><text x="370" y="87">3</text></g><g class="client support" data-room="support" data-x="70" data-y="340" tabindex="0" role="button" aria-label="Send from client 4 in room support"><circle cx="70" cy="340" r="30"/><text x="70" y="347">4</text></g><g class="client support" data-room="support" data-x="220" data-y="364" tabindex="0" role="button" aria-label="Send from client 5 in room support"><circle cx="220" cy="364" r="30"/><text x="220" y="371">5</text></g><g class="client support" data-room="support" data-x="370" data-y="340" tabindex="0" role="button" aria-label="Send from client 6 in room support"><circle cx="370" cy="340" r="30"/><text x="370" y="347">6</text></g><g id="packets"></g></svg>
+        <p id="rooms-status" aria-live="polite">Click a client to send a message to its room.</p>
       </div>
-    </article>
-
-    <article>
-      <h3><a href="https://filamentphp.com/plugins/xentixar-push-notifications">Filament Push Notifications</a></h3>
-      <div>
-        <p>Browser and in-app notifications for Filament admin panels. They can be scheduled or sent to particular users, and browser ones arrive even when the site is closed. Real-time delivery runs on Sockeon.</p>
-        <p class="meta">Laravel. 3,400 installs. <a href="https://github.com/xentixar/filament-push-notifications">Source</a></p>
-      </div>
-    </article>
-
-    <article>
-      <h3><a href="https://filamentphp.com/plugins/xentixar-workflow-manager">Workflow Manager</a></h3>
-      <div>
-        <p>Defines which states a Laravel model can move between, and which role can move it. You edit workflows from the Filament panel and see them as a diagram.</p>
-        <p class="meta">Laravel. 1,800 installs. <a href="https://github.com/xentixar/workflow-manager">Source</a></p>
-      </div>
-    </article>
-
-    <article>
-      <h3><a href="https://keyraft.github.io/">Keyraft</a></h3>
-      <div>
-        <p>A small self-hosted server for configuration and secrets. Secrets are encrypted, every value keeps its history, and apps can watch a key for changes.</p>
-        <p class="meta">Go. <a href="https://github.com/keyraft/keyrafted">Source</a></p>
-      </div>
-    </article>
-
-    <article>
-      <h3><a href="https://diffyne.github.io/">Diffyne</a></h3>
-      <div>
-        <p>Interactive Laravel interfaces written in PHP. The server compares each render with the last one and sends only what changed.</p>
-        <p class="meta">PHP. <a href="https://github.com/diffyne/diffyne">Source</a></p>
-      </div>
-    </article>
-  </section>
-
-  <section>
-    <h2>Smaller things</h2>
-    <ul class="small">
-      <li><a href="https://pub.dev/packages/flutter_gate">flutter_gate</a>: Authorization policies and feature flags for Flutter.</li>
-      <li><a href="https://github.com/xentixar/filament-content">filament-content</a>: A blog and CMS plugin for Filament.</li>
-      <li><a href="https://github.com/xentixar/esewa-sdk">esewa-sdk</a> and <a href="https://github.com/xentixar/khalti-sdk">khalti-sdk</a>: PHP clients for two Nepali payment gateways.</li>
-      <li><a href="https://github.com/xentixar/localshare">localshare</a>: Shares files over your local network from the terminal. Written in Go.</li>
-      <li><a href="https://github.com/xentixar/envsync">envsync</a>: Compares and syncs .env files. Written in C.</li>
-      <li><a href="https://github.com/xentixar/claude-huly">claude-huly</a>: Connects Claude Code to Huly issues.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Contributions</h2>
-    <div class="prose">
-      <p>I added <a href="https://github.com/modelcontextprotocol/php-sdk/pull/39">discovery caching</a> to the official PHP SDK for the Model Context Protocol.</p>
-      <p>I also contribute to the Doppar PHP framework, including <a href="https://github.com/doppar/airbend/pull/7">metrics and error handling</a> in its broadcasting package and <a href="https://github.com/doppar/ripple/pull/5">data binding fixes</a> in Ripple.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Contact</h2>
-    <div class="prose">
-      <p>Email is best: <a href="mailto:xentixar@gmail.com">xentixar@gmail.com</a>. For a bug in one of the projects, please open an issue on its repository.</p>
+  <section class="outpost">
+    <div class="wrap">
+      <div class="outpost-head">
+        <h2>Outpost</h2>
+        <div>
+          <p class="lead">A desktop API client that keeps working offline and syncs with your team when you reconnect. AI agents can use it too, at an access level you choose.</p>
+          <p class="facts"><a href="https://xentixar.github.io/outpost-releases/download/">Download</a> <a href="https://xentixar.github.io/outpost-releases/">Website</a> <span>Windows, macOS, Linux</span></p>
+        </div>
+      </div>
+      <img src="/assets/outpost.webp" width="1800" height="979" loading="lazy" alt="Outpost showing a POST request to create an order, with the JSON body on the left and the 201 response on the right">
+    </div>
+  </section>
+
+  <section class="filament">
+    <div class="wrap two">
+      <div>
+        <h2>Workflow Manager</h2>
+        <p class="lead">Controls which states a Laravel model can move between, and who can move it. Managed from the Filament admin panel.</p>
+        <p class="facts"><a href="https://filamentphp.com/plugins/xentixar-workflow-manager">Plugin page</a> <a href="https://github.com/xentixar/workflow-manager">Source</a> <span>1,800 installs</span></p>
+      </div>
+      <div class="demo">
+        <fieldset><legend>Act as</legend>
+          <label><input type="radio" name="role" value="author" checked><span>Author</span></label>
+          <label><input type="radio" name="role" value="editor"><span>Editor</span></label>
+        </fieldset>
+        <svg id="flow" viewBox="0 0 440 262" role="group" aria-label="Workflow states"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="arrow" marker-end="url(#ah)" d="M126 50H156"/><path class="arrow" marker-end="url(#ah)" d="M278 50H308"/><path class="arrow" marker-end="url(#ah)" d="M220 76V188"/><path class="arrow" marker-end="url(#ah)" d="M372 76V188"/><path class="arrow" marker-end="url(#ah)" d="M166 196L98 82"/><g class="state" data-s="Draft" role="button" tabindex="-1"><rect x="12" y="25" width="112" height="50"/><text x="68" y="56">Draft</text></g><g class="state" data-s="Review" role="button" tabindex="-1"><rect x="164" y="25" width="112" height="50"/><text x="220" y="56">Review</text></g><g class="state" data-s="Approved" role="button" tabindex="-1"><rect x="316" y="25" width="112" height="50"/><text x="372" y="56">Approved</text></g><g class="state" data-s="Rejected" role="button" tabindex="-1"><rect x="164" y="195" width="112" height="50"/><text x="220" y="226">Rejected</text></g><g class="state" data-s="Published" role="button" tabindex="-1"><rect x="316" y="195" width="112" height="50"/><text x="372" y="226">Published</text></g></svg>
+        <p id="flow-status" aria-live="polite">This post is a draft. An author can send it to review.</p>
+      </div>
+    </div>
+    <div class="wrap two push">
+      <div>
+        <h2>Push Notifications</h2>
+        <p class="lead">Browser and in-app notifications for Filament. Schedule them or pick who gets them. Browser ones arrive even when the site is closed.</p>
+        <p class="facts"><a href="https://filamentphp.com/plugins/xentixar-push-notifications">Plugin page</a> <a href="https://github.com/xentixar/filament-push-notifications">Source</a> <span>3,400 installs</span></p>
+      </div>
+      <div class="demo">
+        <ol id="toasts"><li><b>New comment on your post</b><span>Someone replied a moment ago.</span></li><li><b>Backup finished</b><span>Next one runs tonight at 02:00.</span></li><li><b>Order #1042 paid</b><span>The invoice is ready to send.</span></li></ol>
+        <button id="notify" type="button">Send a test notification</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>More projects</h2>
+      <ul>
+<li><a href="https://keyraft.github.io/"><strong>Keyraft</strong><span>Self-hosted server for configuration and secrets, with encryption and version history</span><em>Go</em></a></li>
+<li><a href="https://diffyne.github.io/"><strong>Diffyne</strong><span>Interactive Laravel interfaces written in PHP; the server sends only what changed</span><em>PHP</em></a></li>
+<li><a href="https://pub.dev/packages/flutter_gate"><strong>flutter_gate</strong><span>Authorization policies and feature flags for Flutter</span><em>Dart</em></a></li>
+<li><a href="https://github.com/xentixar/filament-content"><strong>filament-content</strong><span>Blog and CMS plugin for Filament</span><em>PHP</em></a></li>
+<li><a href="https://github.com/xentixar/esewa-sdk"><strong>esewa-sdk</strong><span>Client for the eSewa payment gateway in Nepal</span><em>PHP</em></a></li>
+<li><a href="https://github.com/xentixar/khalti-sdk"><strong>khalti-sdk</strong><span>Client for the Khalti payment gateway in Nepal</span><em>PHP</em></a></li>
+<li><a href="https://github.com/xentixar/localshare"><strong>localshare</strong><span>Shares files over your local network from the terminal</span><em>Go</em></a></li>
+<li><a href="https://github.com/xentixar/envsync"><strong>envsync</strong><span>Compares and syncs .env files</span><em>C</em></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="oss">
+    <div class="wrap two">
+      <h2>Work on other people’s projects</h2>
+      <div>
+        <p>I added <a href="https://github.com/modelcontextprotocol/php-sdk/pull/39">discovery caching</a> to the official PHP SDK for the Model Context Protocol. In the pull request’s tests, cached calls ran at least 72 times faster.</p>
+        <p>I also contribute to the Doppar PHP framework, including <a href="https://github.com/doppar/airbend/pull/7">metrics and error handling</a> in its broadcasting package and <a href="https://github.com/doppar/ripple/pull/5">data binding fixes</a> in Ripple.</p>
+      </div>
     </div>
   </section>
 </main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <a class="mail" href="mailto:xentixar@gmail.com">xentixar@gmail.com</a>
+    <p><a href="https://github.com/xentixar">GitHub</a> <a href="https://www.linkedin.com/in/xentixar/">LinkedIn</a> <a href="https://twitter.com/xentixar">Twitter</a></p>
+  </div>
+</footer>
 </body>
 </html>
